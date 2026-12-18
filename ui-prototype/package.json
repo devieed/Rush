@@ -1,0 +1,8 @@
+{
+  "name": "rush-ui-prototype",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "npx --yes serve . -p 5173"
+  }
+}

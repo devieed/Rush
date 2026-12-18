@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rush — Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="desktop" aria-hidden="true">
+      <div class="desktop__glow"></div>
+      <div class="desktop__hint">按 <kbd>Ctrl</kbd>+<kbd>Space</kbd> 唤出 · Esc 关闭</div>
+    </div>
+
+    <div id="overlay" class="overlay is-open" role="dialog" aria-modal="true" aria-label="快速搜索">
+      <div class="palette">
+        <div class="palette__search">
+          <svg class="palette__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+            <path d="M16.2 16.2 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <input
+            id="query"
+            class="palette__input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="搜索文件、文件夹、应用…"
+            aria-autocomplete="list"
+            aria-controls="results"
+          />
+          <span id="result-count" class="palette__count" aria-live="polite"></span>
+        </div>
+
+        <ul id="results" class="results" role="listbox" aria-label="搜索结果"></ul>
+
+        <footer class="palette__footer">
+          <div class="hints">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 打开</span>
+            <span><kbd>Ctrl</kbd><kbd>Enter</kbd> 所在目录</span>
+            <span><kbd>Tab</kbd> 动作</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rush Settings</title>
+    <link rel="stylesheet" href="/src/settings.css" />
+  </head>
+  <body>
+    <div class="settings">
+      <aside class="nav">
+        <div class="nav__brand">
+          <span class="nav__mark">R</span>
+          <div>
+            <div class="nav__title">Rush</div>
+            <div class="nav__sub" data-i18n="settings.nav.sub">设置</div>
+          </div>
+        </div>
+        <button class="nav__item is-active" data-panel="appearance" type="button" data-i18n="nav.appearance">外观</button>
+        <button class="nav__item" data-panel="general" type="button" data-i18n="nav.general">常规</button>
+        <button class="nav__item" data-panel="summon" type="button" data-i18n="nav.summon">唤起 / 热键</button>
+        <button class="nav__item" data-panel="index" type="button" data-i18n="nav.index">索引</button>
+        <button class="nav__item" data-panel="ignore" type="button" data-i18n="nav.ignore">忽略</button>
+        <button class="nav__item" data-panel="search" type="button" data-i18n="nav.search">搜索</button>
+      </aside>
+
+      <main class="main" id="settings-main">
+        <section id="panel-appearance" class="panel is-active">
+          <header class="panel__head">
+            <h1 data-i18n="appearance.title">外观</h1>
+            <p class="lead" data-i18n="appearance.lead">内置皮肤，点击即可预览并随保存生效。</p>
+          </header>
+          <div class="card">
+            <div class="field">
+              <span class="field__label" data-i18n="appearance.language">界面语言</span>
+              <select id="locale"></select>
+            </div>
+            <p class="hint" data-i18n="appearance.language.hint">跟随系统或手动选择。</p>
+          </div>
+          <div id="skin-grid" class="skin-grid"></div>
+        </section>
+
+        <section id="panel-general" class="panel">
+          <header class="panel__head">
+            <h1 data-i18n="general.title">常规</h1>
+            <p class="lead" data-i18n="general.lead">启动行为与打开文件夹方式。</p>
+          </header>
+          <div class="card">
+            <label class="field field--check">
+              <input id="launch-at-startup" type="checkbox" />
+              <span data-i18n="general.startup">开机启动</span>
+            </label>
+            <label class="field field--check">
+              <input id="hide-on-blur" type="checkbox" checked />
+              <span data-i18n="general.hideOnBlur">失焦时隐藏启动器</span>
+            </label>
+            <div class="field">
+              <span class="field__label" data-i18n="general.position">启动器位置</span>
+              <div class="bind-row">
+                <button id="btn-reset-pos" type="button" class="btn" data-i18n="general.resetPos">重置到屏幕中央</button>
+                <span class="hint" data-i18n="general.resetPos.hint">恢复默认尺寸与居中位置</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__title" data-i18n="general.openFolder">打开文件夹用</div>
+            <label class="field field--check">
+              <input id="open-folder-enabled" type="checkbox" />
+              <span data-i18n="general.openFolder.enable">启用自定义文件管理器</span>
+            </label>
+            <div class="field">
+              <input id="open-folder-path" type="text" data-i18n-placeholder="general.openFolder.path" placeholder="例如 C:\totalcmd\TOTALCMD64.EXE" />
+            </div>
+            <div class="field">
+              <input id="open-folder-args" type="text" data-i18n-placeholder="general.openFolder.args" placeholder='参数，默认 %1' />
+            </div>
+            <p class="hint" data-i18n="general.openFolder.hint"><code>%1</code> 会被替换为文件夹路径。</p>
+          </div>
+          <p class="hint hint--path"><span data-i18n="general.configPath">配置：</span><code id="config-path"></code></p>
+        </section>
+
+        <section id="panel-summon" class="panel">
+          <header class="panel__head">
+            <h1 data-i18n="summon.title">唤起 / 热键</h1>
+            <p class="lead" data-i18n="summon.lead">连击与组合键互斥；可开全屏免打扰。</p>
+          </header>
+          <div class="card">
+            <label class="field field--check">
+              <input id="summon-enabled" type="checkbox" checked />
+              <span data-i18n="summon.enabled">启用唤起</span>
+            </label>
+            <label class="field field--check">
+              <input id="disable-fullscreen" type="checkbox" checked />
+              <span data-i18n="summon.fullscreen">在全屏游戏和应用中禁用</span>
+            </label>
+            <p class="hint" data-i18n="summon.fullscreen.hint">只拦截无边框全屏。</p>
+            <div class="field">
+              <span class="field__label" data-i18n="summon.mode">模式</span>
+              <div class="seg">
+                <button type="button" class="seg__btn is-active" data-mode="tap" data-i18n="summon.mode.tap">连击某个键</button>
+                <button type="button" class="seg__btn" data-mode="shortcut" data-i18n="summon.mode.shortcut">传统组合键</button>
+              </div>
+            </div>
+            <div id="mode-tap" class="mode-block">
+              <div class="field">
+                <span class="field__label" data-i18n="summon.bindKey">触发键</span>
+                <div class="bind-row">
+                  <kbd id="bind-key" class="bind-key">Ctrl</kbd>
+                  <button id="btn-bind" type="button" class="btn" data-i18n="summon.bind">录制按键</button>
+                  <span id="bind-hint" class="hint" data-i18n="summon.bind.hint">保存后只生效当前模式</span>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <span class="field__label" data-i18n="summon.taps">连击次数</span>
+                  <input id="tap-count" type="number" min="1" max="5" value="2" />
+                </div>
+                <div class="field">
+                  <span class="field__label" data-i18n="summon.window">时间窗（毫秒）</span>
+                  <input id="tap-window" type="number" min="150" max="2000" step="50" value="400" />
+                </div>
+              </div>
+              <p class="hint" data-i18n="summon.tap.hint">默认双击 Ctrl。</p>
+            </div>
+            <div id="mode-shortcut" class="mode-block is-hidden">
+              <div class="field">
+                <span class="field__label" data-i18n="summon.shortcut">组合键</span>
+                <input id="shortcut-input" type="text" value="Ctrl+Shift+Space" />
+              </div>
+              <p class="hint" data-i18n="summon.shortcut.hint">避免与输入法、系统菜单冲突。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-index" class="panel">
+          <header class="panel__head">
+            <h1 data-i18n="index.title">索引</h1>
+            <p class="lead" data-i18n="index.lead">根目录与重扫策略。</p>
+          </header>
+          <div class="card">
+            <div class="field">
+              <span class="field__label" data-i18n="index.roots">索引根目录（每行一个）</span>
+              <textarea id="roots" class="roots" rows="8" spellcheck="false"></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span class="field__label" data-i18n="index.rescan">重扫策略</span>
+                <select id="rescan-mode">
+                  <option value="auto" data-i18n="index.rescan.auto">自动（监听变更）</option>
+                  <option value="interval" data-i18n="index.rescan.interval">定时重扫</option>
+                  <option value="never" data-i18n="index.rescan.never">从不自动更新</option>
+                </select>
+              </div>
+              <div id="rescan-interval-wrap" class="field is-hidden">
+                <span class="field__label" data-i18n="index.interval">间隔（分钟）</span>
+                <input id="rescan-interval" type="number" min="5" max="1440" step="5" value="60" />
+              </div>
+            </div>
+            <div class="actions">
+              <button id="btn-rebuild" type="button" class="btn" data-i18n="index.rebuild">重建索引</button>
+              <span id="index-status" class="hint"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-ignore" class="panel">
+          <header class="panel__head">
+            <h1 data-i18n="ignore.title">忽略</h1>
+            <p class="lead" data-i18n="ignore.lead">不索引、不出现在结果。</p>
+          </header>
+          <div class="card">
+            <div class="field">
+              <span class="field__label" data-i18n="ignore.paths">忽略路径前缀</span>
+              <textarea id="ignore-paths" class="roots roots--short" rows="6" spellcheck="false"></textarea>
+            </div>
+            <div class="field">
+              <span class="field__label" data-i18n="ignore.names">忽略名称（精确匹配）</span>
+              <textarea id="ignore-names" class="roots roots--short" rows="5" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-search" class="panel">
+          <header class="panel__head">
+            <h1 data-i18n="search.title">搜索</h1>
+            <p class="lead" data-i18n="search.lead">结果上限与筛选玩法。</p>
+          </header>
+          <div class="card">
+            <div class="card__title" data-i18n="search.quick">随打随搜</div>
+            <label class="field field--check">
+              <input id="quick-enabled" type="checkbox" checked />
+              <span data-i18n="search.quick.enabled">在磁盘或文件夹中直接打字拉起</span>
+            </label>
+            <label class="field field--check">
+              <input id="quick-desktop" type="checkbox" checked />
+              <span data-i18n="search.quick.desktop">允许在桌面拉起</span>
+            </label>
+            <div class="field">
+              <span class="field__label" data-i18n="search.quick.blocked">不允许拉起的位置</span>
+              <textarea id="quick-blocked" class="roots roots--short" rows="5" spellcheck="false"></textarea>
+            </div>
+            <p class="hint" data-i18n="search.quick.hint">地址栏和搜索框里打字不会打断。</p>
+          </div>
+          <div class="card">
+            <div class="field">
+              <span class="field__label" data-i18n="search.maxResults">结果条数上限</span>
+              <input id="max-results" type="number" min="10" max="100" step="5" value="40" />
+            </div>
+            <label class="field field--check">
+              <input id="enable-filters" type="checkbox" checked />
+              <span data-i18n="search.filters">启用类型过滤器</span>
+            </label>
+            <div class="chip-list">
+              <span class="chip">/ 命令</span>
+              <span class="chip">@ 应用</span>
+              <span class="chip"># 文件夹</span>
+              <span class="chip">> 文件</span>
+              <span class="chip">doc:</span>
+              <span class="chip">pic:</span>
+            </div>
+            <p class="hint" data-i18n="search.filters.hint">例：/settings、@chrome</p>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span id="save-status" class="hint"></span>
+          <button id="btn-save" type="button" class="btn btn--primary" data-i18n="save">保存</button>
+        </footer>
+      </main>
+    </div>
+
+    <div id="index-lock" class="lock-overlay" hidden>
+      <div class="lock-card">
+        <div class="lock-card__title" data-i18n="lock.title">正在建立索引</div>
+        <p class="lock-card__body" data-i18n="lock.body">首次扫描可能需要一两分钟。</p>
+        <div id="lock-progress" class="lock-card__progress" data-i18n="lock.wait">请稍候…</div>
+      </div>
+    </div>
+
+    <div id="tray-tip" class="modal" hidden>
+      <div class="modal__card">
+        <div class="modal__title" data-i18n="trayTip.title">Rush 仍在运行</div>
+        <p class="modal__body" data-i18n="trayTip.body">关闭后会继续在托盘运行。</p>
+        <button id="tray-tip-ok" type="button" class="btn btn--primary" data-i18n="trayTip.ok">知道了</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/settings.js"></script>
+  </body>
+</html>

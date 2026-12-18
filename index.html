@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rush</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="overlay" class="overlay is-open" role="dialog" aria-modal="true" aria-label="快速搜索">
+      <div class="palette">
+        <div class="palette__search">
+          <svg class="palette__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+            <path d="M16.2 16.2 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <input
+            id="query"
+            class="palette__input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="搜索…  / 命令  @应用  #文件夹  >文件"
+            aria-autocomplete="list"
+            aria-controls="results"
+          />
+          <span id="result-count" class="palette__count" aria-live="polite"></span>
+        </div>
+
+        <div id="scope-bar" class="scope-bar" hidden>
+          <span id="scope-title" class="scope-bar__kicker">当前</span>
+          <span id="scope-path" class="scope-bar__path"></span>
+        </div>
+
+        <div id="action-bar" class="action-bar" hidden>
+          <button id="action-back" type="button" class="action-back">← 返回</button>
+          <div class="action-bar__meta">
+            <div id="action-title" class="action-bar__title"></div>
+            <div id="action-sub" class="action-bar__sub"></div>
+          </div>
+        </div>
+
+        <ul id="results" class="results" role="listbox" aria-label="搜索结果"></ul>
+
+        <footer class="palette__footer">
+          <div id="hints" class="hints">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 打开</span>
+            <span><kbd>/</kbd> 命令</span>
+            <span>右键 动作</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+          </div>
+          <div id="index-status" class="index-status"></div>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
